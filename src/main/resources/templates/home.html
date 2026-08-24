@@ -1,0 +1,35 @@
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Home Page</title>
+</head>
+<body>
+    <h2>Company Home Page</h2>
+    <hr>
+    <div>Welcome to the company home page</div>
+    <hr>
+    <p>User:
+        <span sec:authentication="principal.username"></span>
+        <br><br>
+        Role(s):
+        <span sec:authentication="principal.authorities"></span>
+    </p>
+    <hr>
+    <div sec:authorize="hasRole('MANAGER')">
+        <p>
+            <a th:href="@{/leaders}"> Leadership Meeting</a>
+            (Only for Manager peeps)
+        </p>
+    </div>
+    <div sec:authorize="hasRole('ADMIN')">
+        <p>
+            <a th:href="@{/systems}"> Systems</a>
+            (Only for Admin)
+        </p>
+    </div>
+    <form action="#" th:action="@{/logout}" method="POST">
+        <button type="submit">Log out</button>
+    </form>
+</body>
+</html>
